@@ -1,0 +1,33 @@
+:root { color-scheme: light; font-family: Arial, sans-serif; color: #172033; background: #f4f6f9; }
+body { margin: 0; }
+header { background: #17365d; color: white; padding: 1rem 6vw; display: flex; justify-content: space-between; gap: 2rem; align-items: center; }
+header a, .link-button { color: white; }
+.brand { font-size: 1.45rem; font-weight: 700; text-decoration: none; }
+.tagline { margin-left: 1rem; opacity: .8; }
+nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.inline { display: inline; margin: 0; }
+.link-button { border: 0; background: transparent; padding: 0; text-decoration: underline; cursor: pointer; font: inherit; }
+main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.hero, .panel, .card, table, .session-bar { background: white; border: 1px solid #dce2ea; border-radius: .45rem; }
+.hero, .panel { padding: 2rem; }
+.narrow { max-width: 560px; }
+.session-bar { padding: .75rem 1rem; margin-bottom: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.card { padding: 1rem; }
+.code { font-family: ui-monospace, monospace; color: #315b83; }
+label { display: block; margin: .8rem 0 .3rem; font-weight: 600; }
+input, select, textarea, button { font: inherit; padding: .55rem; }
+input, select, textarea { box-sizing: border-box; width: 100%; }
+textarea { min-height: 7rem; }
+button, .button { background: #196b59; color: white; border: 0; border-radius: .25rem; padding: .6rem .9rem; cursor: pointer; }
+.button { display: inline-block; text-decoration: none; }
+.secondary { background: #687385; }
+.error { color: #a11919; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; overflow: hidden; }
+th, td { text-align: left; padding: .7rem; border-bottom: 1px solid #dce2ea; vertical-align: top; }
+th { background: #eaf2f8; }
+.actions { display: flex; gap: .4rem; }
+.filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; align-items: end; margin-bottom: 1rem; }
+.filters label { margin: 0; }
+.fault-description { padding: .7rem; background: #f6f8fb; border-left: 4px solid #8aa5bf; }
+dt { font-weight: 700; } dd { margin-bottom: .6rem; }

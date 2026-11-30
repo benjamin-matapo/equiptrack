@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}EquipTrack{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header>
+    <div><a class="brand" href="{{ url_for('home') }}">EquipTrack</a><span class="tagline">Northstar Engineering Services</span></div>
+    <nav>
+        <a href="{{ url_for('catalogue') }}">Catalogue</a>
+        {% if session.get('user_id') %}
+            {% if session.get('role') == 'Requester' %}<a href="{{ url_for('my_bookings') }}">My bookings</a>{% endif %}
+            {% if session.get('role') == 'OperationsManager' %}<a href="{{ url_for('manager_queue') }}">Booking decisions</a>{% endif %}
+            <a href="{{ url_for('signout') }}">Sign out</a>
+        {% else %}
+            <a href="{{ url_for('signin') }}">Sign in</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% if session.get('user_id') %}
+    <div class="session-bar">
+        Signed in as <strong>{{ session.get('username') }}</strong>
+        <form action="{{ url_for('change_mode') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="mode">Workspace view</label>
+            <select id="mode" name="mode">
+                <option value="Requester">Requester</option>
+                <option value="Technician">Technician</option>
+            </select>
+            <button type="submit">Change</button>
+        </form>
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

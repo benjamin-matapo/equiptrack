@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<h1>My bookings</h1>
+<p>Bookings associated with your signed-in account.</p>
+<table>
+    <thead><tr><th>Reference</th><th>Equipment</th><th>Dates</th><th>Purpose</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for booking in bookings %}
+        <tr>
+            <td><a href="{{ url_for('booking_detail', booking_reference=booking.reference) }}">{{ booking.reference }}</a></td>
+            <td>{{ booking.equipment_name }}<br><span class="code">{{ booking.asset_code }}</span></td>
+            <td>{{ booking.start_date }} to {{ booking.end_date }}</td>
+            <td>{{ booking.purpose }}</td><td>{{ booking.status }}</td>
+        </tr>
+    {% else %}<tr><td colspan="5">No bookings found.</td></tr>{% endfor %}
+    </tbody>
+</table>
+{% endblock %}

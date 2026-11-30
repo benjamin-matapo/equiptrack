@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Assigned faults{% endblock %}
+{% block content %}
+<h1>Assigned fault reports</h1><div class="cards">{% for fault in faults %}<article class="card"><p class="code">Fault {{ fault.id }} · {{ fault.asset_code }}</p><h2>{{ fault.equipment_name }}</h2><p>Reported by {{ fault.reporter }}</p><div class="fault-description">{{ fault.description|safe }}</div><p>Status: {{ fault.status }}</p></article>{% else %}<p>No fault reports are assigned to you.</p>{% endfor %}</div>
+{% endblock %}
+

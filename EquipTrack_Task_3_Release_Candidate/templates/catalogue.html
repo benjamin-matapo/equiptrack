@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Equipment catalogue{% endblock %}
+{% block content %}
+<h1>Equipment catalogue</h1><p>General catalogue information is available to support planning.</p><div class="cards">{% for item in equipment %}<article class="card"><p class="code">{{ item.asset_code }}</p><h2>{{ item.name }}</h2><p>{{ item.category }} · {{ item.location }}</p><p>{% if item.restricted %}Manager approval required{% else %}Standard booking{% endif %}</p><p>{% if item.available %}Available for requests{% else %}Currently unavailable{% endif %}</p></article>{% endfor %}</div>
+{% endblock %}
+

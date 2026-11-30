@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}EquipTrack{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header>
+    <div><a class="brand" href="{{ url_for('home') }}">EquipTrack</a><span class="tagline">Northstar Engineering Services</span></div>
+    <nav>
+        <a href="{{ url_for('catalogue') }}">Catalogue</a>
+        {% if session.get('role') == 'Requester' %}
+            <a href="{{ url_for('my_bookings') }}">My bookings</a>
+            <a href="{{ url_for('new_fault') }}">Report fault</a>
+        {% elif session.get('role') == 'Technician' %}
+            <a href="{{ url_for('technician_faults') }}">Assigned faults</a>
+        {% elif session.get('role') == 'OperationsManager' %}
+            <a href="{{ url_for('manager_queue') }}">Booking decisions</a>
+            <a href="{{ url_for('reports_equipment') }}">Equipment report</a>
+        {% endif %}
+        {% if session.get('user_id') %}
+            <form class="inline" action="{{ url_for('signout') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="link-button" type="submit">Sign out</button>
+            </form>
+        {% else %}<a href="{{ url_for('signin') }}">Sign in</a>{% endif %}
+    </nav>
+</header>
+<main>
+    {% if session.get('user_id') %}
+    <div class="session-bar">Signed in as <strong>{{ session.get('username') }}</strong> · {{ session.get('role') }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
+

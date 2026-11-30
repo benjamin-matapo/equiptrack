@@ -1,0 +1,4 @@
+EquipTrack Coursework Snapshot
+Task: 1
+Snapshot: Baseline
+Version: 1.0

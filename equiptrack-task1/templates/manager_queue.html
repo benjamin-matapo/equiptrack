@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Booking decisions{% endblock %}
+{% block content %}
+<h1>Restricted equipment decisions</h1>
+<p>Pending requests requiring an operational decision.</p>
+<table>
+    <thead><tr><th>Reference</th><th>Requester</th><th>Equipment</th><th>Purpose</th><th>Decision</th></tr></thead>
+    <tbody>
+    {% for booking in bookings %}
+        <tr>
+            <td><a href="{{ url_for('booking_detail', booking_reference=booking.reference) }}">{{ booking.reference }}</a></td>
+            <td>{{ booking.owner }}</td><td>{{ booking.equipment_name }}</td><td>{{ booking.purpose }}</td>
+            <td>
+                <form class="actions" action="{{ url_for('booking_decision', booking_reference=booking.reference) }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button name="decision" value="Approved" type="submit">Approve</button>
+                    <button class="secondary" name="decision" value="Rejected" type="submit">Reject</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}<tr><td colspan="5">No pending restricted bookings.</td></tr>{% endfor %}
+    </tbody>
+</table>
+{% endblock %}

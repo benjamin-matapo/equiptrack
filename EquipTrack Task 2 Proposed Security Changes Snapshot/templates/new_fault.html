@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Report a fault{% endblock %}
+{% block content %}
+<section class="panel narrow"><h1>Report a fault</h1>{% if message %}<p class="error">{{ message }}</p>{% endif %}<form method="post"><label for="asset_code">Equipment</label><select id="asset_code" name="asset_code">{% for item in equipment %}<option value="{{ item.asset_code }}">{{ item.asset_code }} — {{ item.name }}</option>{% endfor %}</select><label for="description">Description</label><textarea id="description" name="description" maxlength="800" required></textarea><button type="submit">Submit report</button></form></section>
+{% endblock %}
+

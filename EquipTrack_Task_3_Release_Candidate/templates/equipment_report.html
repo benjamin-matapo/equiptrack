@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Equipment report{% endblock %}
+{% block content %}
+<h1>Equipment report</h1><form class="filters" method="get"><label>Category <input name="category" value="{{ category }}"></label><label>Location <input name="location" value="{{ location }}"></label><label>Sort <select name="sort"><option value="asset_code" {% if sort_field == 'asset_code' %}selected{% endif %}>Asset code</option><option value="name" {% if sort_field == 'name' %}selected{% endif %}>Equipment name</option><option value="location" {% if sort_field == 'location' %}selected{% endif %}>Location</option></select></label><button type="submit">Run report</button></form><table><thead><tr><th>Asset</th><th>Name</th><th>Category</th><th>Location</th><th>Availability</th></tr></thead><tbody>{% for item in equipment %}<tr><td>{{ item.asset_code }}</td><td>{{ item.name }}</td><td>{{ item.category }}</td><td>{{ item.location }}</td><td>{% if item.available %}Available{% else %}Unavailable{% endif %}</td></tr>{% else %}<tr><td colspan="5">No matching equipment.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}
+

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Booking {{ booking.reference }}{% endblock %}
+{% block content %}
+<section class="panel"><p class="code">{{ booking.reference }}</p><h1>{{ booking.equipment_name }}</h1><dl><dt>Requested by</dt><dd>{{ booking.owner }}</dd><dt>Dates</dt><dd>{{ booking.start_date }} to {{ booking.end_date }}</dd><dt>Purpose</dt><dd>{{ booking.purpose }}</dd><dt>Status</dt><dd>{{ booking.status }}</dd></dl>{% if session.get('role') == 'Requester' and booking.status in ['Pending', 'Approved'] %}<form action="{{ url_for('cancel_booking', booking_reference=booking.reference) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Cancel booking</button></form>{% endif %}</section>
+{% endblock %}
+

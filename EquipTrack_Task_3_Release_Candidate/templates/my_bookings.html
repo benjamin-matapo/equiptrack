@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<h1>My bookings</h1><table><thead><tr><th>Reference</th><th>Equipment</th><th>Dates</th><th>Purpose</th><th>Status</th><th>Action</th></tr></thead><tbody>{% for booking in bookings %}<tr><td><a href="{{ url_for('booking_detail', booking_reference=booking.reference) }}">{{ booking.reference }}</a></td><td>{{ booking.equipment_name }}<br><span class="code">{{ booking.asset_code }}</span></td><td>{{ booking.start_date }} to {{ booking.end_date }}</td><td>{{ booking.purpose }}</td><td>{{ booking.status }}</td><td>{% if booking.status in ['Pending', 'Approved'] %}<form class="actions" action="{{ url_for('cancel_booking', booking_reference=booking.reference) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Cancel</button></form>{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="6">No bookings found.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}
+
